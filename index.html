@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="Width=device-width, initial-scale=1.0"/>
+  <title>AdTag – Monetize Every Audience Type</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #6C5CE7;
+      --dark: #2D1B69;
+      --light: #F8F9FA;
+      --green: #00D68F;
+      --gray: #636E72;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    header {
+      padding: 20px 0;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      transition: 0.3s;
+    }
+    header.scrolled { background: rgba(45,27,105,0.95); backdrop-filter: blur(10px); }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+    }
+    .logo span { color: var(--green); }
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    .nav-links a:hover { color: var(--green); }
+    .btn {
+      background: white;
+      color: var(--dark);
+      padding: 10px 24px;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+
+    /* Hero Section */
+    .hero {
+      padding: 160px 0 100px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 4.5rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+    .hero p {
+      font-size: 1.3rem;
+      max-width: 700px;
+      margin: 0 auto 40px;
+      opacity: 0.9;
+    }
+    .btn-large {
+      background: var(--dark);
+      color: white;
+      padding: 18px 50px;
+      font-size: 1.3rem;
+      border-radius: 60px;
+      display: inline-block;
+    }
+
+    /* Audience Types */
+    .audience {
+      padding: 100px 0;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-top: 50px;
+    }
+    .card {
+      background: rgba(255,255,255,0.15);
+      border-radius: 20px;
+      padding: 40px 20px;
+      text-align: center;
+      transition: 0.4s;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .card:hover {
+      transform: translateY(-15px);
+      background: rgba(255,255,255,0.25);
+    }
+    .card img {
+      width: 80px;
+      height: 80px;
+      margin-bottom: 20px;
+    }
+    .card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+    }
+
+    /* Features */
+    .features {
+      padding: 120px 0;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      margin-top: 60px;
+    }
+    .feature-card {
+      background: white;
+      color: #333;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+    .feature-card h3 {
+      font-size: 1.5rem;
+      margin: 20px 0;
+      color: var(--primary);
+    }
+
+    /* Payouts */
+    .payouts {
+      background: var(--dark);
+      padding: 100px 0;
+      text-align: center;
+    }
+    .payout-methods {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin: 50px 0;
+    }
+    .payout-btn {
+      background: rgba(255,255,255,0.1);
+      padding: 15px 30px;
+      border-radius: 50px;
+      border: 1px solid rgba(255,255,255,0.2);
+      font-size: 1.1rem;
+    }
+
+    /* Earnings Example */
+    .earnings {
+      padding: 100px 0;
+      text-align: center;
+      background: linear-gradient(45deg, #00D68F, #00B894);
+    }
+    .earnings h2 {
+      font-size: 4rem;
+      margin-bottom: 20px;
+    }
+
+    /* Footer */
+    footer {
+      background: #1a0d3d;
+      padding: 80px 0 30px;
+      text-align: center;
+    }
+    .socials a {
+      color: white;
+      font-size: 1.8rem;
+      margin: 0 15px;
+      transition: 0.3s;
+    }
+    .socials a:hover { color: var(--green); }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 3rem; }
+      .nav-links { display: none; }
+      .mobile-menu { display: block; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="logo">Ad<span>Tag</span></div>
+      <div class="nav-links">
+        <a href="#">Login</a>
+        <a href="#">Sign Up</a>
+        <a href="#" class="btn">Join Us</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <h1>Monetize every audience type</h1>
+      <p>No matter what audience and web or mobile traffic you want to monetize, we are ready to meet your expectations for outstanding balance between revenue and experience for your users</p>
+      <a href="#" class="btn-large">START EARNING</a>
+    </div>
+  </section>
+
+  <!-- Audience Types -->
+  <section class="audience">
+    <div class="container">
+      <div class="grid">
+        <div class="card">
+          <h3>Websites</h3>
+        </div>
+        <div class="card">
+          <h3>Telegram Mini Apps</h3>
+        </div>
+        <div class="card">
+          <h3>Social Traffic</h3>
+        </div>
+        <div class="card">
+          <h3>Email</h3>
+        </div>
+        <div class="card">
+          <h3>Paid Traffic</h3>
+        </div>
+        <div class="card">
+          <h3>Remnant Inventory</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Earnings Example -->
+  <section class="earnings">
+    <div class="container">
+      <h2>$4447 <small style="font-size:1.5rem;">IN A MONTH</small></h2>
+      <p>With Telegram Mini App</p>
+      <button class="btn-large" style="background:white;color:#2D1B69;margin-top:30px;">CASE STUDY</button>
+    </div>
+  </section>
+
+  <!-- Payout Methods -->
+  <section class="payouts">
+    <div class="container">
+      <h2>Choose from a variety of payout methods</h2>
+      <div class="payout-methods">
+        <div class="payout-btn">Skrill</div>
+        <div class="payout-btn">WebMoney</div>
+        <div class="payout-btn">WIRE Transfer</div>
+        <div class="payout-btn">Payoneer</div>
+        <div class="payout-btn">PayPal</div>
+      </div>
+      <p>Didn't find a suitable one? <a href="#" style="color:#00D68F;">Contact us</a></p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; Copyright AdTag 2025. All rights reserved.</p>
+      <div class="socials" style="margin:30px 0;">
+        <a href="#">📸</a>
+        <a href="#">💬</a>
+        <a href="#">📘</a>
+        <a href="#">🔗</a>
+        <a href="#">▶️</a>
+        <a href="#">✈️</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Simple scroll effect for header
+    window.addEventListener('scroll', () => {
+      document.querySelector('header').classList.toggle('scrolled', window.scrollY > 50);
+    });
+  </script>
+</body>
+</html>
